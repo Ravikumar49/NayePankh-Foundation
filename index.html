@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NayePankh Foundation — Uplifting Underprivileged Lives</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ── Tokens ── */
+    :root {
+      --sky: #3B82F6;
+      --sky-dark: #2563EB;
+      --amber: #F59E0B;
+      --bg: #FFFFFF;
+      --bg2: #F8FAFF;
+      --bg3: #EEF2FF;
+      --text: #111827;
+      --text2: #4B5563;
+      --border: #E5E7EB;
+      --card: #FFFFFF;
+      --nav-bg: rgba(255,255,255,0.92);
+      --shadow: 0 4px 24px rgba(59,130,246,0.08);
+    }
+    [data-theme="dark"] {
+      --bg: #0F172A;
+      --bg2: #1E293B;
+      --bg3: #1E293B;
+      --text: #F1F5F9;
+      --text2: #94A3B8;
+      --border: #334155;
+      --card: #1E293B;
+      --nav-bg: rgba(15,23,42,0.95);
+      --shadow: 0 4px 24px rgba(0,0,0,0.3);
+    }
+
+    /* ── Reset ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      transition: background 0.3s, color 0.3s;
+      overflow-x: hidden;
+    }
+    img { display: block; max-width: 100%; }
+    a { text-decoration: none; color: inherit; }
+
+    /* ── Nav ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: var(--nav-bg);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5%;
+      height: 64px;
+      transition: background 0.3s, border-color 0.3s;
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 900;
+      color: var(--sky);
+      letter-spacing: -0.5px;
+    }
+    .nav-logo span { color: var(--amber); }
+    .nav-links { display: flex; gap: 2rem; align-items: center; }
+    .nav-links a {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text2);
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--sky); }
+    .nav-links .btn-donate {
+      background: var(--sky);
+      color: #fff;
+      padding: 0.45rem 1.1rem;
+      border-radius: 999px;
+      font-weight: 600;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .nav-links .btn-donate:hover { background: var(--sky-dark); transform: translateY(-1px); }
+    .theme-toggle {
+      cursor: pointer;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.35rem 0.75rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text2);
+      transition: all 0.2s;
+    }
+    .theme-toggle:hover { color: var(--sky); border-color: var(--sky); }
+    .nav-hamburger { display: none; cursor: pointer; flex-direction: column; gap: 5px; }
+    .nav-hamburger span { display: block; width: 22px; height: 2px; background: var(--text); border-radius: 2px; transition: all 0.3s; }
+    .mobile-menu {
+      display: none;
+      flex-direction: column;
+      gap: 1rem;
+      padding: 1.5rem 5%;
+      background: var(--nav-bg);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a { font-size: 1rem; font-weight: 500; color: var(--text2); }
+    .mobile-menu .btn-donate {
+      display: inline-block;
+      background: var(--sky); color: #fff;
+      padding: 0.6rem 1.4rem;
+      border-radius: 999px;
+      font-weight: 600;
+      width: fit-content;
+    }
+
+    /* ── Hero ── */
+    .hero {
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      flex-direction: column;
+      text-align: center;
+      padding: 7rem 5% 4rem;
+      background: linear-gradient(160deg, var(--bg) 60%, var(--bg3) 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-tag {
+      display: inline-block;
+      background: var(--bg3);
+      color: var(--sky);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.35rem 1rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      margin-bottom: 1.5rem;
+      opacity: 0; animation: fadeUp 0.6s 0.1s forwards;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.4rem, 6vw, 4.5rem);
+      font-weight: 900;
+      line-height: 1.1;
+      max-width: 700px;
+      opacity: 0; animation: fadeUp 0.7s 0.25s forwards;
+    }
+    .hero h1 em { font-style: normal; color: var(--sky); }
+    .hero p {
+      margin-top: 1.25rem;
+      font-size: clamp(1rem, 2vw, 1.15rem);
+      color: var(--text2);
+      max-width: 520px;
+      line-height: 1.7;
+      opacity: 0; animation: fadeUp 0.7s 0.4s forwards;
+    }
+    .hero-cta {
+      margin-top: 2.5rem;
+      display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;
+      opacity: 0; animation: fadeUp 0.7s 0.55s forwards;
+    }
+    .btn-primary {
+      background: var(--sky);
+      color: #fff;
+      padding: 0.85rem 2rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 1rem;
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+      box-shadow: 0 4px 16px rgba(59,130,246,0.35);
+    }
+    .btn-primary:hover { background: var(--sky-dark); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(59,130,246,0.4); }
+    .btn-secondary {
+      background: transparent;
+      color: var(--text);
+      padding: 0.85rem 2rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 1rem;
+      border: 1.5px solid var(--border);
+      transition: border-color 0.2s, color 0.2s, transform 0.15s;
+    }
+    .btn-secondary:hover { border-color: var(--sky); color: var(--sky); transform: translateY(-2px); }
+    .hero-stats {
+      margin-top: 4rem;
+      display: flex; gap: 2.5rem; flex-wrap: wrap; justify-content: center;
+      opacity: 0; animation: fadeUp 0.7s 0.7s forwards;
+    }
+    .stat { text-align: center; }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--sky);
+    }
+    .stat-label { font-size: 0.8rem; font-weight: 500; color: var(--text2); margin-top: 0.15rem; letter-spacing: 0.05em; text-transform: uppercase; }
+    .hero-divider { width: 60px; height: 3px; background: var(--amber); border-radius: 2px; margin: 1.2rem auto 0; }
+
+    /* ── Sections common ── */
+    section { padding: 5rem 5%; }
+    .section-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--sky);
+      margin-bottom: 0.75rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      font-weight: 900;
+      line-height: 1.2;
+      max-width: 600px;
+    }
+    .section-title em { font-style: normal; color: var(--sky); }
+    .section-sub {
+      margin-top: 1rem;
+      color: var(--text2);
+      font-size: 1rem;
+      line-height: 1.7;
+      max-width: 560px;
+    }
+
+    /* ── About ── */
+    .about { background: var(--bg2); }
+    .about-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .about-visual {
+      position: relative;
+    }
+    .about-img-wrap {
+      border-radius: 20px;
+      overflow: hidden;
+      aspect-ratio: 4/3;
+      background: linear-gradient(135deg, var(--bg3) 0%, var(--border) 100%);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .about-img-placeholder {
+      font-size: 5rem;
+      opacity: 0.25;
+    }
+    .about-badge {
+      position: absolute;
+      bottom: -16px; right: -16px;
+      background: var(--amber);
+      color: #fff;
+      border-radius: 12px;
+      padding: 1rem 1.4rem;
+      font-weight: 700;
+      font-size: 0.9rem;
+      box-shadow: var(--shadow);
+    }
+    .about-badge span { font-size: 1.5rem; font-family: 'Playfair Display', serif; display: block; }
+    .about-content { padding: 1rem 0; }
+    .about-points { margin-top: 2rem; display: flex; flex-direction: column; gap: 1rem; }
+    .about-point {
+      display: flex; gap: 0.85rem; align-items: flex-start;
+    }
+    .point-icon {
+      width: 32px; height: 32px; border-radius: 8px;
+      background: var(--bg3);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .point-text strong { display: block; font-size: 0.9rem; font-weight: 600; }
+    .point-text span { font-size: 0.85rem; color: var(--text2); }
+
+    /* ── Impact ── */
+    .impact { background: var(--bg); }
+    .impact-inner { max-width: 1100px; margin: 0 auto; }
+    .impact-header { text-align: center; margin-bottom: 3.5rem; }
+    .impact-header .section-title { margin: 0 auto; }
+    .impact-header .section-sub { margin: 1rem auto 0; text-align: center; }
+    .impact-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+    }
+    .impact-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      transition: transform 0.25s, box-shadow 0.25s;
+      box-shadow: var(--shadow);
+    }
+    .impact-card:hover { transform: translateY(-6px); box-shadow: 0 12px 32px rgba(59,130,246,0.14); }
+    .impact-icon { font-size: 2.2rem; margin-bottom: 0.75rem; }
+    .impact-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: var(--sky);
+    }
+    .impact-label { font-size: 0.85rem; color: var(--text2); margin-top: 0.35rem; font-weight: 500; }
+
+    /* ── Causes ── */
+    .causes { background: var(--bg2); }
+    .causes-inner { max-width: 1100px; margin: 0 auto; }
+    .causes-header { margin-bottom: 3rem; }
+    .causes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+    .cause-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem 1.5rem;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .cause-card:hover { transform: translateY(-5px); box-shadow: 0 8px 28px rgba(59,130,246,0.12); }
+    .cause-emoji { font-size: 2rem; margin-bottom: 1rem; }
+    .cause-card h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .cause-card p { font-size: 0.875rem; color: var(--text2); line-height: 1.6; }
+
+    /* ── Join ── */
+    .join {
+      background: linear-gradient(135deg, var(--sky) 0%, #6366F1 100%);
+      color: #fff;
+      text-align: center;
+    }
+    .join-inner { max-width: 640px; margin: 0 auto; }
+    .join .section-title { color: #fff; margin: 0 auto; }
+    .join .section-sub { color: rgba(255,255,255,0.8); margin: 1rem auto 0; }
+    .join-cta { margin-top: 2.5rem; display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .btn-white {
+      background: #fff;
+      color: var(--sky);
+      padding: 0.85rem 2rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 1rem;
+      transition: opacity 0.2s, transform 0.15s;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+    }
+    .btn-white:hover { opacity: 0.92; transform: translateY(-2px); }
+    .btn-outline-white {
+      background: transparent;
+      color: #fff;
+      padding: 0.85rem 2rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 1rem;
+      border: 2px solid rgba(255,255,255,0.55);
+      transition: border-color 0.2s, transform 0.15s;
+    }
+    .btn-outline-white:hover { border-color: #fff; transform: translateY(-2px); }
+
+    /* ── Contact/Footer ── */
+    footer {
+      background: var(--bg2);
+      border-top: 1px solid var(--border);
+      padding: 3.5rem 5% 2rem;
+    }
+    .footer-inner {
+      max-width: 1100px; margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 3rem;
+    }
+    .footer-brand .nav-logo { font-size: 1.4rem; display: block; margin-bottom: 0.75rem; }
+    .footer-brand p { font-size: 0.875rem; color: var(--text2); line-height: 1.7; max-width: 300px; }
+    .footer-brand .contact-info { margin-top: 1.25rem; font-size: 0.85rem; color: var(--text2); display: flex; flex-direction: column; gap: 0.35rem; }
+    .footer-col h4 { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1rem; color: var(--text2); }
+    .footer-col a { display: block; font-size: 0.875rem; color: var(--text2); margin-bottom: 0.6rem; transition: color 0.2s; }
+    .footer-col a:hover { color: var(--sky); }
+    .social-links { display: flex; gap: 0.75rem; margin-top: 0.25rem; flex-wrap: wrap; }
+    .social-link {
+      width: 36px; height: 36px; border-radius: 8px;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.9rem;
+      transition: background 0.2s, border-color 0.2s, transform 0.15s;
+    }
+    .social-link:hover { background: var(--sky); border-color: var(--sky); transform: translateY(-2px); }
+    .footer-bottom {
+      max-width: 1100px; margin: 2.5rem auto 0;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 0.75rem;
+      font-size: 0.8rem; color: var(--text2);
+    }
+    .footer-bottom a { color: var(--text2); transition: color 0.2s; }
+    .footer-bottom a:hover { color: var(--sky); }
+    .footer-legal { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+
+    /* ── Scroll-reveal ── */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.6s, transform 0.6s; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── Animations ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .nav-hamburger { display: flex; }
+      .about-inner { grid-template-columns: 1fr; }
+      .about-badge { bottom: 8px; right: 8px; }
+      .footer-inner { grid-template-columns: 1fr; gap: 2rem; }
+      .footer-bottom { flex-direction: column; align-items: flex-start; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, .reveal { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a class="nav-logo" href="#">Naye<span>Pankh</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#impact">Impact</a></li>
+    <li><a href="#causes">Causes</a></li>
+    <li><a href="#join">Join Us</a></li>
+    <li><button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode">🌙 Dark</button></li>
+    <li><a href="#join" class="btn-donate">Donate Now</a></li>
+  </ul>
+  <button class="nav-hamburger" onclick="toggleMenu()" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" onclick="toggleMenu()">About</a>
+  <a href="#impact" onclick="toggleMenu()">Impact</a>
+  <a href="#causes" onclick="toggleMenu()">Causes</a>
+  <a href="#join" onclick="toggleMenu()">Join Us</a>
+  <a href="#join" class="btn-donate" onclick="toggleMenu()">Donate Now</a>
+  <button class="theme-toggle" onclick="toggleTheme()" style="width:fit-content">🌙 Dark</button>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-tag">UP Govt. | 80G &amp; 12A Registered NGO</div>
+  <h1>It's that easy to bring a<br/><em>smile on their face</em></h1>
+  <p>NayePankh Foundation is one of India's largest student-led NGOs, uplifting underprivileged communities through food, education, healthcare & more.</p>
+  <div class="hero-cta">
+    <a href="#join" class="btn-primary">Donate Now</a>
+    <a href="#about" class="btn-secondary">Learn More</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num">2L+</div>
+      <div class="stat-label">People Helped</div>
+      <div class="hero-divider"></div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">3+</div>
+      <div class="stat-label">Cities Active</div>
+      <div class="hero-divider"></div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">1000+</div>
+      <div class="stat-label">Volunteers</div>
+      <div class="hero-divider"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-inner">
+    <div class="about-visual reveal">
+      <div class="about-img-wrap">
+        <div class="about-img-placeholder">🕊️</div>
+      </div>
+      <div class="about-badge">
+        <span>Govt.</span>Registered NGO
+      </div>
+    </div>
+    <div class="about-content reveal">
+      <div class="section-tag">About Us</div>
+      <h2 class="section-title">Think global,<br/><em>Act local.</em></h2>
+      <p class="section-sub">NayePankh Foundation is a non-governmental organisation with a strong desire to help society and make it a better place for all. Service to mankind is service to God.</p>
+      <div class="about-points">
+        <div class="about-point">
+          <div class="point-icon">🎓</div>
+          <div class="point-text">
+            <strong>Student-Led Initiative</strong>
+            <span>Founded and run by passionate students across India.</span>
+          </div>
+        </div>
+        <div class="about-point">
+          <div class="point-icon">📜</div>
+          <div class="point-text">
+            <strong>Fully Registered & Transparent</strong>
+            <span>UP Government, 80G & 12A certified. Donations are tax-exempt.</span>
+          </div>
+        </div>
+        <div class="about-point">
+          <div class="point-icon">🤝</div>
+          <div class="point-text">
+            <strong>Community Driven</strong>
+            <span>Operating in Kanpur, Ghaziabad and expanding cities.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IMPACT -->
+<section class="impact" id="impact">
+  <div class="impact-inner">
+    <div class="impact-header reveal">
+      <div class="section-tag">Our Impact</div>
+      <h2 class="section-title">Numbers that<br/><em>speak for themselves</em></h2>
+      <p class="section-sub">Every contribution, big or small, translates into real, measurable change in people's lives.</p>
+    </div>
+    <div class="impact-cards">
+      <div class="impact-card reveal">
+        <div class="impact-icon">🍱</div>
+        <div class="impact-num">50,000+</div>
+        <div class="impact-label">Meals Distributed</div>
+      </div>
+      <div class="impact-card reveal">
+        <div class="impact-icon">👗</div>
+        <div class="impact-num">30,000+</div>
+        <div class="impact-label">Clothes Donated</div>
+      </div>
+      <div class="impact-card reveal">
+        <div class="impact-icon">📚</div>
+        <div class="impact-num">10,000+</div>
+        <div class="impact-label">Children Educated</div>
+      </div>
+      <div class="impact-card reveal">
+        <div class="impact-icon">🩺</div>
+        <div class="impact-num">5,000+</div>
+        <div class="impact-label">Health Kits Given</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CAUSES -->
+<section class="causes" id="causes">
+  <div class="causes-inner">
+    <div class="causes-header reveal">
+      <div class="section-tag">What We Do</div>
+      <h2 class="section-title">Our <em>Causes</em></h2>
+      <p class="section-sub">We don't ask for much — just help us with what you can: be it money, skill, or your time.</p>
+    </div>
+    <div class="causes-grid">
+      <div class="cause-card reveal">
+        <div class="cause-emoji">🍽️</div>
+        <h3>Food Distribution</h3>
+        <p>Providing free, nutritious meals to the hungry and underprivileged in our communities every week.</p>
+      </div>
+      <div class="cause-card reveal">
+        <div class="cause-emoji">📖</div>
+        <h3>Education Support</h3>
+        <p>Free tuition, stationery, and books for children from families who can't afford quality education.</p>
+      </div>
+      <div class="cause-card reveal">
+        <div class="cause-emoji">🧴</div>
+        <h3>Sanitation & Hygiene</h3>
+        <p>Distributing sanitary pads, soaps, and hygiene kits to women and children in need.</p>
+      </div>
+      <div class="cause-card reveal">
+        <div class="cause-emoji">👕</div>
+        <h3>Clothing Drives</h3>
+        <p>Regular clothing camps to ensure no one faces the harsh winter or summer without proper clothing.</p>
+      </div>
+      <div class="cause-card reveal">
+        <div class="cause-emoji">💊</div>
+        <h3>Healthcare Access</h3>
+        <p>Free health camps, medicine drives, and awareness programmes for underserved communities.</p>
+      </div>
+      <div class="cause-card reveal">
+        <div class="cause-emoji">🌱</div>
+        <h3>Skill Development</h3>
+        <p>Workshops and training sessions to help youth build skills and become self-sufficient.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- JOIN / CTA -->
+<section class="join" id="join">
+  <div class="join-inner reveal">
+    <div class="section-tag" style="color:rgba(255,255,255,0.7)">Get Involved</div>
+    <h2 class="section-title">"If we all do something, together there is no problem we cannot solve."</h2>
+    <p class="section-sub">— Prashant Shukla, Founder &amp; President, NayePankh Foundation</p>
+    <div class="join-cta">
+      <a href="https://nayepankh.com/donate" target="_blank" class="btn-white">Donate Now</a>
+      <a href="https://nayepankh.com/donate" target="_blank" class="btn-outline-white">Volunteer With Us</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="contact">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="nav-logo">Naye<span>Pankh</span></span>
+      <p>Uplifting underprivileged communities through compassion, action, and unity. Join us and be the change.</p>
+      <div class="contact-info">
+        <span>📧 contact@nayepankh.com</span>
+        <span>📞 +91-8318500748</span>
+        <span>📍 Kanpur & Ghaziabad, Uttar Pradesh</span>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Navigate</h4>
+      <a href="#about">About Us</a>
+      <a href="#impact">Our Impact</a>
+      <a href="#causes">Causes</a>
+      <a href="https://nayepankh.com/our-certificates" target="_blank">Certificates</a>
+      <a href="https://nayepankh.com/donate" target="_blank">Donate</a>
+    </div>
+    <div class="footer-col">
+      <h4>Follow Us</h4>
+      <div class="social-links">
+        <a class="social-link" href="http://www.instagram.com/nayepankhfoundation" target="_blank" title="Instagram">📸</a>
+        <a class="social-link" href="https://www.linkedin.com/company/nayepankh" target="_blank" title="LinkedIn">💼</a>
+        <a class="social-link" href="http://www.facebook.com/nayepankhfoundation" target="_blank" title="Facebook">👥</a>
+        <a class="social-link" href="https://www.youtube.com/@nayepankhfoundation" target="_blank" title="YouTube">▶️</a>
+        <a class="social-link" href="http://www.twitter.com/nayepankh" target="_blank" title="Twitter / X">🐦</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2024 NayePankh Foundation. All rights reserved.</span>
+    <div class="footer-legal">
+      <a href="https://nayepankh.com/terms-and-conditions" target="_blank">Terms</a>
+      <a href="https://nayepankh.com/privacy-policy" target="_blank">Privacy</a>
+      <a href="https://nayepankh.com/cancellation-and-refund" target="_blank">Refund Policy</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Dark mode
+  function toggleTheme() {
+    const html = document.documentElement;
+    const isDark = html.getAttribute('data-theme') === 'dark';
+    html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+    document.querySelectorAll('.theme-toggle').forEach(btn => {
+      btn.textContent = isDark ? '🌙 Dark' : '☀️ Light';
+    });
+    localStorage.setItem('theme', isDark ? 'light' : 'dark');
+  }
+  const saved = localStorage.getItem('theme');
+  if (saved === 'dark') {
+    document.documentElement.setAttribute('data-theme', 'dark');
+    document.querySelectorAll('.theme-toggle').forEach(btn => btn.textContent = '☀️ Light');
+  }
+
+  // Mobile menu
+  function toggleMenu() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  }
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Stagger impact + cause cards
+  document.querySelectorAll('.impact-card, .cause-card').forEach((el, i) => {
+    el.style.transitionDelay = (i * 0.07) + 's';
+  });
+</script>
+</body>
+</html>
